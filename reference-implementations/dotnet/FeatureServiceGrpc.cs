@@ -23,7 +23,7 @@ using grpc = global::Grpc.Core;
 
 namespace Geospatial.V1 {
   /// <summary>
-  /// FeatureService provides typed RPC access to geospatial feature queries.
+  /// FeatureService provides typed RPC access to geospatial feature queries and editing.
   /// </summary>
   public static partial class FeatureService
   {
@@ -68,6 +68,10 @@ namespace Geospatial.V1 {
     static readonly grpc::Marshaller<global::Geospatial.V1.QueryFeaturesResponse> __Marshaller_geospatial_v1_QueryFeaturesResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::Geospatial.V1.QueryFeaturesResponse.Parser));
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Marshaller<global::Geospatial.V1.FeaturePage> __Marshaller_geospatial_v1_FeaturePage = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::Geospatial.V1.FeaturePage.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::Geospatial.V1.ApplyEditsRequest> __Marshaller_geospatial_v1_ApplyEditsRequest = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::Geospatial.V1.ApplyEditsRequest.Parser));
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Marshaller<global::Geospatial.V1.ApplyEditsResponse> __Marshaller_geospatial_v1_ApplyEditsResponse = grpc::Marshallers.Create(__Helper_SerializeMessage, context => __Helper_DeserializeMessage(context, global::Geospatial.V1.ApplyEditsResponse.Parser));
 
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Method<global::Geospatial.V1.QueryFeaturesRequest, global::Geospatial.V1.QueryFeaturesResponse> __Method_QueryFeatures = new grpc::Method<global::Geospatial.V1.QueryFeaturesRequest, global::Geospatial.V1.QueryFeaturesResponse>(
@@ -84,6 +88,14 @@ namespace Geospatial.V1 {
         "QueryFeaturesStream",
         __Marshaller_geospatial_v1_QueryFeaturesRequest,
         __Marshaller_geospatial_v1_FeaturePage);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::Geospatial.V1.ApplyEditsRequest, global::Geospatial.V1.ApplyEditsResponse> __Method_ApplyEdits = new grpc::Method<global::Geospatial.V1.ApplyEditsRequest, global::Geospatial.V1.ApplyEditsResponse>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "ApplyEdits",
+        __Marshaller_geospatial_v1_ApplyEditsRequest,
+        __Marshaller_geospatial_v1_ApplyEditsResponse);
 
     /// <summary>Service descriptor</summary>
     public static global::Google.Protobuf.Reflection.ServiceDescriptor Descriptor
@@ -116,6 +128,18 @@ namespace Geospatial.V1 {
       /// <returns>A task indicating completion of the handler.</returns>
       [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
       public virtual global::System.Threading.Tasks.Task QueryFeaturesStream(global::Geospatial.V1.QueryFeaturesRequest request, grpc::IServerStreamWriter<global::Geospatial.V1.FeaturePage> responseStream, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+      /// <summary>
+      /// ApplyEdits applies create, update, and delete operations to features.
+      /// </summary>
+      /// <param name="request">The request received from the client.</param>
+      /// <param name="context">The context of the server-side call handler being invoked.</param>
+      /// <returns>The response to send back to the client (wrapped by a task).</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::Geospatial.V1.ApplyEditsResponse> ApplyEdits(global::Geospatial.V1.ApplyEditsRequest request, grpc::ServerCallContext context)
       {
         throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
       }
@@ -221,6 +245,54 @@ namespace Geospatial.V1 {
       {
         return CallInvoker.AsyncServerStreamingCall(__Method_QueryFeaturesStream, null, options, request);
       }
+      /// <summary>
+      /// ApplyEdits applies create, update, and delete operations to features.
+      /// </summary>
+      /// <param name="request">The request to send to the server.</param>
+      /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
+      /// <param name="deadline">An optional deadline for the call. The call will be cancelled if deadline is hit.</param>
+      /// <param name="cancellationToken">An optional token for canceling the call.</param>
+      /// <returns>The response received from the server.</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::Geospatial.V1.ApplyEditsResponse ApplyEdits(global::Geospatial.V1.ApplyEditsRequest request, grpc::Metadata headers = null, global::System.DateTime? deadline = null, global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+      {
+        return ApplyEdits(request, new grpc::CallOptions(headers, deadline, cancellationToken));
+      }
+      /// <summary>
+      /// ApplyEdits applies create, update, and delete operations to features.
+      /// </summary>
+      /// <param name="request">The request to send to the server.</param>
+      /// <param name="options">The options for the call.</param>
+      /// <returns>The response received from the server.</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::Geospatial.V1.ApplyEditsResponse ApplyEdits(global::Geospatial.V1.ApplyEditsRequest request, grpc::CallOptions options)
+      {
+        return CallInvoker.BlockingUnaryCall(__Method_ApplyEdits, null, options, request);
+      }
+      /// <summary>
+      /// ApplyEdits applies create, update, and delete operations to features.
+      /// </summary>
+      /// <param name="request">The request to send to the server.</param>
+      /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
+      /// <param name="deadline">An optional deadline for the call. The call will be cancelled if deadline is hit.</param>
+      /// <param name="cancellationToken">An optional token for canceling the call.</param>
+      /// <returns>The call object.</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual grpc::AsyncUnaryCall<global::Geospatial.V1.ApplyEditsResponse> ApplyEditsAsync(global::Geospatial.V1.ApplyEditsRequest request, grpc::Metadata headers = null, global::System.DateTime? deadline = null, global::System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+      {
+        return ApplyEditsAsync(request, new grpc::CallOptions(headers, deadline, cancellationToken));
+      }
+      /// <summary>
+      /// ApplyEdits applies create, update, and delete operations to features.
+      /// </summary>
+      /// <param name="request">The request to send to the server.</param>
+      /// <param name="options">The options for the call.</param>
+      /// <returns>The call object.</returns>
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual grpc::AsyncUnaryCall<global::Geospatial.V1.ApplyEditsResponse> ApplyEditsAsync(global::Geospatial.V1.ApplyEditsRequest request, grpc::CallOptions options)
+      {
+        return CallInvoker.AsyncUnaryCall(__Method_ApplyEdits, null, options, request);
+      }
       /// <summary>Creates a new instance of client from given <c>ClientBaseConfiguration</c>.</summary>
       [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
       protected override FeatureServiceClient NewInstance(ClientBaseConfiguration configuration)
@@ -236,7 +308,8 @@ namespace Geospatial.V1 {
     {
       return grpc::ServerServiceDefinition.CreateBuilder()
           .AddMethod(__Method_QueryFeatures, serviceImpl.QueryFeatures)
-          .AddMethod(__Method_QueryFeaturesStream, serviceImpl.QueryFeaturesStream).Build();
+          .AddMethod(__Method_QueryFeaturesStream, serviceImpl.QueryFeaturesStream)
+          .AddMethod(__Method_ApplyEdits, serviceImpl.ApplyEdits).Build();
     }
 
     /// <summary>Register service method with a service binder with or without implementation. Useful when customizing the service binding logic.
@@ -248,6 +321,7 @@ namespace Geospatial.V1 {
     {
       serviceBinder.AddMethod(__Method_QueryFeatures, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::Geospatial.V1.QueryFeaturesRequest, global::Geospatial.V1.QueryFeaturesResponse>(serviceImpl.QueryFeatures));
       serviceBinder.AddMethod(__Method_QueryFeaturesStream, serviceImpl == null ? null : new grpc::ServerStreamingServerMethod<global::Geospatial.V1.QueryFeaturesRequest, global::Geospatial.V1.FeaturePage>(serviceImpl.QueryFeaturesStream));
+      serviceBinder.AddMethod(__Method_ApplyEdits, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::Geospatial.V1.ApplyEditsRequest, global::Geospatial.V1.ApplyEditsResponse>(serviceImpl.ApplyEdits));
     }
 
   }

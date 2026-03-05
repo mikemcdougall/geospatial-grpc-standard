@@ -430,6 +430,74 @@ func (StatisticType) EnumDescriptor() ([]byte, []int) {
 	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{5}
 }
 
+// ErrorCode enumerates structured error codes for edit operations.
+type ErrorCode int32
+
+const (
+	ErrorCode_ERROR_CODE_UNSPECIFIED              ErrorCode = 0
+	ErrorCode_ERROR_CODE_INVALID_GEOMETRY         ErrorCode = 1
+	ErrorCode_ERROR_CODE_MISSING_REQUIRED_FIELD   ErrorCode = 2
+	ErrorCode_ERROR_CODE_CONSTRAINT_VIOLATION     ErrorCode = 3
+	ErrorCode_ERROR_CODE_FEATURE_NOT_FOUND        ErrorCode = 4
+	ErrorCode_ERROR_CODE_PERMISSION_DENIED        ErrorCode = 5
+	ErrorCode_ERROR_CODE_CONCURRENT_EDIT_CONFLICT ErrorCode = 6
+	ErrorCode_ERROR_CODE_SCHEMA_MISMATCH          ErrorCode = 7
+	ErrorCode_ERROR_CODE_SPATIAL_REFERENCE_ERROR  ErrorCode = 8
+)
+
+// Enum value maps for ErrorCode.
+var (
+	ErrorCode_name = map[int32]string{
+		0: "ERROR_CODE_UNSPECIFIED",
+		1: "ERROR_CODE_INVALID_GEOMETRY",
+		2: "ERROR_CODE_MISSING_REQUIRED_FIELD",
+		3: "ERROR_CODE_CONSTRAINT_VIOLATION",
+		4: "ERROR_CODE_FEATURE_NOT_FOUND",
+		5: "ERROR_CODE_PERMISSION_DENIED",
+		6: "ERROR_CODE_CONCURRENT_EDIT_CONFLICT",
+		7: "ERROR_CODE_SCHEMA_MISMATCH",
+		8: "ERROR_CODE_SPATIAL_REFERENCE_ERROR",
+	}
+	ErrorCode_value = map[string]int32{
+		"ERROR_CODE_UNSPECIFIED":              0,
+		"ERROR_CODE_INVALID_GEOMETRY":         1,
+		"ERROR_CODE_MISSING_REQUIRED_FIELD":   2,
+		"ERROR_CODE_CONSTRAINT_VIOLATION":     3,
+		"ERROR_CODE_FEATURE_NOT_FOUND":        4,
+		"ERROR_CODE_PERMISSION_DENIED":        5,
+		"ERROR_CODE_CONCURRENT_EDIT_CONFLICT": 6,
+		"ERROR_CODE_SCHEMA_MISMATCH":          7,
+		"ERROR_CODE_SPATIAL_REFERENCE_ERROR":  8,
+	}
+)
+
+func (x ErrorCode) Enum() *ErrorCode {
+	p := new(ErrorCode)
+	*p = x
+	return p
+}
+
+func (x ErrorCode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ErrorCode) Descriptor() protoreflect.EnumDescriptor {
+	return file_geospatial_v1_feature_service_proto_enumTypes[6].Descriptor()
+}
+
+func (ErrorCode) Type() protoreflect.EnumType {
+	return &file_geospatial_v1_feature_service_proto_enumTypes[6]
+}
+
+func (x ErrorCode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ErrorCode.Descriptor instead.
+func (ErrorCode) EnumDescriptor() ([]byte, []int) {
+	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{6}
+}
+
 // QueryFeaturesRequest specifies the full set of query parameters.
 type QueryFeaturesRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
@@ -1930,6 +1998,367 @@ func (x *Extent) GetSpatialReference() *SpatialReference {
 	return nil
 }
 
+// ApplyEditsRequest specifies feature create/update/delete operations.
+type ApplyEditsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ServiceId string                 `protobuf:"bytes,1,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	LayerId   int32                  `protobuf:"varint,2,opt,name=layer_id,json=layerId,proto3" json:"layer_id,omitempty"`
+	// Feature operations
+	Creates []*Feature `protobuf:"bytes,3,rep,name=creates,proto3" json:"creates,omitempty"`         // Features to create
+	Updates []*Feature `protobuf:"bytes,4,rep,name=updates,proto3" json:"updates,omitempty"`         // Features to update (must include object_id)
+	Deletes []int64    `protobuf:"varint,5,rep,packed,name=deletes,proto3" json:"deletes,omitempty"` // Object IDs of features to delete
+	// Transaction options
+	UseGlobalIds      bool `protobuf:"varint,6,opt,name=use_global_ids,json=useGlobalIds,proto3" json:"use_global_ids,omitempty"`                // Use global IDs for referential integrity
+	RollbackOnFailure bool `protobuf:"varint,7,opt,name=rollback_on_failure,json=rollbackOnFailure,proto3" json:"rollback_on_failure,omitempty"` // Roll back all changes if any operation fails
+	// Editor tracking
+	EditorId      string `protobuf:"bytes,8,opt,name=editor_id,json=editorId,proto3" json:"editor_id,omitempty"`  // User ID for editor tracking
+	EditTime      int64  `protobuf:"varint,9,opt,name=edit_time,json=editTime,proto3" json:"edit_time,omitempty"` // Edit timestamp (UTC milliseconds)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyEditsRequest) Reset() {
+	*x = ApplyEditsRequest{}
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyEditsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyEditsRequest) ProtoMessage() {}
+
+func (x *ApplyEditsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyEditsRequest.ProtoReflect.Descriptor instead.
+func (*ApplyEditsRequest) Descriptor() ([]byte, []int) {
+	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ApplyEditsRequest) GetServiceId() string {
+	if x != nil {
+		return x.ServiceId
+	}
+	return ""
+}
+
+func (x *ApplyEditsRequest) GetLayerId() int32 {
+	if x != nil {
+		return x.LayerId
+	}
+	return 0
+}
+
+func (x *ApplyEditsRequest) GetCreates() []*Feature {
+	if x != nil {
+		return x.Creates
+	}
+	return nil
+}
+
+func (x *ApplyEditsRequest) GetUpdates() []*Feature {
+	if x != nil {
+		return x.Updates
+	}
+	return nil
+}
+
+func (x *ApplyEditsRequest) GetDeletes() []int64 {
+	if x != nil {
+		return x.Deletes
+	}
+	return nil
+}
+
+func (x *ApplyEditsRequest) GetUseGlobalIds() bool {
+	if x != nil {
+		return x.UseGlobalIds
+	}
+	return false
+}
+
+func (x *ApplyEditsRequest) GetRollbackOnFailure() bool {
+	if x != nil {
+		return x.RollbackOnFailure
+	}
+	return false
+}
+
+func (x *ApplyEditsRequest) GetEditorId() string {
+	if x != nil {
+		return x.EditorId
+	}
+	return ""
+}
+
+func (x *ApplyEditsRequest) GetEditTime() int64 {
+	if x != nil {
+		return x.EditTime
+	}
+	return 0
+}
+
+// ApplyEditsResponse contains the results of edit operations.
+type ApplyEditsResponse struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Success bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	// Operation results
+	CreateResults []*EditResult `protobuf:"bytes,2,rep,name=create_results,json=createResults,proto3" json:"create_results,omitempty"`
+	UpdateResults []*EditResult `protobuf:"bytes,3,rep,name=update_results,json=updateResults,proto3" json:"update_results,omitempty"`
+	DeleteResults []*EditResult `protobuf:"bytes,4,rep,name=delete_results,json=deleteResults,proto3" json:"delete_results,omitempty"`
+	// Summary information
+	Summary       *EditSummary `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyEditsResponse) Reset() {
+	*x = ApplyEditsResponse{}
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyEditsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyEditsResponse) ProtoMessage() {}
+
+func (x *ApplyEditsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyEditsResponse.ProtoReflect.Descriptor instead.
+func (*ApplyEditsResponse) Descriptor() ([]byte, []int) {
+	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ApplyEditsResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *ApplyEditsResponse) GetCreateResults() []*EditResult {
+	if x != nil {
+		return x.CreateResults
+	}
+	return nil
+}
+
+func (x *ApplyEditsResponse) GetUpdateResults() []*EditResult {
+	if x != nil {
+		return x.UpdateResults
+	}
+	return nil
+}
+
+func (x *ApplyEditsResponse) GetDeleteResults() []*EditResult {
+	if x != nil {
+		return x.DeleteResults
+	}
+	return nil
+}
+
+func (x *ApplyEditsResponse) GetSummary() *EditSummary {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+// EditResult contains the result of a single edit operation.
+type EditResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	ObjectId      int64                  `protobuf:"varint,2,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`                                 // Object ID of the affected feature
+	GlobalId      string                 `protobuf:"bytes,3,opt,name=global_id,json=globalId,proto3" json:"global_id,omitempty"`                                  // Global ID if using global IDs
+	ErrorMessage  string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                      // Error message if operation failed
+	ErrorCode     ErrorCode              `protobuf:"varint,5,opt,name=error_code,json=errorCode,proto3,enum=geospatial.v1.ErrorCode" json:"error_code,omitempty"` // Structured error code
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditResult) Reset() {
+	*x = EditResult{}
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditResult) ProtoMessage() {}
+
+func (x *EditResult) ProtoReflect() protoreflect.Message {
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditResult.ProtoReflect.Descriptor instead.
+func (*EditResult) Descriptor() ([]byte, []int) {
+	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *EditResult) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *EditResult) GetObjectId() int64 {
+	if x != nil {
+		return x.ObjectId
+	}
+	return 0
+}
+
+func (x *EditResult) GetGlobalId() string {
+	if x != nil {
+		return x.GlobalId
+	}
+	return ""
+}
+
+func (x *EditResult) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *EditResult) GetErrorCode() ErrorCode {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ErrorCode_ERROR_CODE_UNSPECIFIED
+}
+
+// EditSummary provides summary statistics for the edit operation.
+type EditSummary struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CreatesAttempted int32                  `protobuf:"varint,1,opt,name=creates_attempted,json=createsAttempted,proto3" json:"creates_attempted,omitempty"`
+	CreatesSucceeded int32                  `protobuf:"varint,2,opt,name=creates_succeeded,json=createsSucceeded,proto3" json:"creates_succeeded,omitempty"`
+	UpdatesAttempted int32                  `protobuf:"varint,3,opt,name=updates_attempted,json=updatesAttempted,proto3" json:"updates_attempted,omitempty"`
+	UpdatesSucceeded int32                  `protobuf:"varint,4,opt,name=updates_succeeded,json=updatesSucceeded,proto3" json:"updates_succeeded,omitempty"`
+	DeletesAttempted int32                  `protobuf:"varint,5,opt,name=deletes_attempted,json=deletesAttempted,proto3" json:"deletes_attempted,omitempty"`
+	DeletesSucceeded int32                  `protobuf:"varint,6,opt,name=deletes_succeeded,json=deletesSucceeded,proto3" json:"deletes_succeeded,omitempty"`
+	EditTime         int64                  `protobuf:"varint,7,opt,name=edit_time,json=editTime,proto3" json:"edit_time,omitempty"` // Server-side edit timestamp
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *EditSummary) Reset() {
+	*x = EditSummary{}
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditSummary) ProtoMessage() {}
+
+func (x *EditSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_geospatial_v1_feature_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditSummary.ProtoReflect.Descriptor instead.
+func (*EditSummary) Descriptor() ([]byte, []int) {
+	return file_geospatial_v1_feature_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *EditSummary) GetCreatesAttempted() int32 {
+	if x != nil {
+		return x.CreatesAttempted
+	}
+	return 0
+}
+
+func (x *EditSummary) GetCreatesSucceeded() int32 {
+	if x != nil {
+		return x.CreatesSucceeded
+	}
+	return 0
+}
+
+func (x *EditSummary) GetUpdatesAttempted() int32 {
+	if x != nil {
+		return x.UpdatesAttempted
+	}
+	return 0
+}
+
+func (x *EditSummary) GetUpdatesSucceeded() int32 {
+	if x != nil {
+		return x.UpdatesSucceeded
+	}
+	return 0
+}
+
+func (x *EditSummary) GetDeletesAttempted() int32 {
+	if x != nil {
+		return x.DeletesAttempted
+	}
+	return 0
+}
+
+func (x *EditSummary) GetDeletesSucceeded() int32 {
+	if x != nil {
+		return x.DeletesSucceeded
+	}
+	return 0
+}
+
+func (x *EditSummary) GetEditTime() int64 {
+	if x != nil {
+		return x.EditTime
+	}
+	return 0
+}
+
 var File_geospatial_v1_feature_service_proto protoreflect.FileDescriptor
 
 const file_geospatial_v1_feature_service_proto_rawDesc = "" +
@@ -2065,7 +2494,40 @@ const file_geospatial_v1_feature_service_proto_rawDesc = "" +
 	"\x04ymin\x18\x02 \x01(\x01R\x04ymin\x12\x12\n" +
 	"\x04xmax\x18\x03 \x01(\x01R\x04xmax\x12\x12\n" +
 	"\x04ymax\x18\x04 \x01(\x01R\x04ymax\x12L\n" +
-	"\x11spatial_reference\x18\x05 \x01(\v2\x1f.geospatial.v1.SpatialReferenceR\x10spatialReference*'\n" +
+	"\x11spatial_reference\x18\x05 \x01(\v2\x1f.geospatial.v1.SpatialReferenceR\x10spatialReference\"\xdb\x02\n" +
+	"\x11ApplyEditsRequest\x12\x1d\n" +
+	"\n" +
+	"service_id\x18\x01 \x01(\tR\tserviceId\x12\x19\n" +
+	"\blayer_id\x18\x02 \x01(\x05R\alayerId\x120\n" +
+	"\acreates\x18\x03 \x03(\v2\x16.geospatial.v1.FeatureR\acreates\x120\n" +
+	"\aupdates\x18\x04 \x03(\v2\x16.geospatial.v1.FeatureR\aupdates\x12\x18\n" +
+	"\adeletes\x18\x05 \x03(\x03R\adeletes\x12$\n" +
+	"\x0euse_global_ids\x18\x06 \x01(\bR\fuseGlobalIds\x12.\n" +
+	"\x13rollback_on_failure\x18\a \x01(\bR\x11rollbackOnFailure\x12\x1b\n" +
+	"\teditor_id\x18\b \x01(\tR\beditorId\x12\x1b\n" +
+	"\tedit_time\x18\t \x01(\x03R\beditTime\"\xaa\x02\n" +
+	"\x12ApplyEditsResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12@\n" +
+	"\x0ecreate_results\x18\x02 \x03(\v2\x19.geospatial.v1.EditResultR\rcreateResults\x12@\n" +
+	"\x0eupdate_results\x18\x03 \x03(\v2\x19.geospatial.v1.EditResultR\rupdateResults\x12@\n" +
+	"\x0edelete_results\x18\x04 \x03(\v2\x19.geospatial.v1.EditResultR\rdeleteResults\x124\n" +
+	"\asummary\x18\x05 \x01(\v2\x1a.geospatial.v1.EditSummaryR\asummary\"\xbe\x01\n" +
+	"\n" +
+	"EditResult\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1b\n" +
+	"\tobject_id\x18\x02 \x01(\x03R\bobjectId\x12\x1b\n" +
+	"\tglobal_id\x18\x03 \x01(\tR\bglobalId\x12#\n" +
+	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\x127\n" +
+	"\n" +
+	"error_code\x18\x05 \x01(\x0e2\x18.geospatial.v1.ErrorCodeR\terrorCode\"\xb8\x02\n" +
+	"\vEditSummary\x12+\n" +
+	"\x11creates_attempted\x18\x01 \x01(\x05R\x10createsAttempted\x12+\n" +
+	"\x11creates_succeeded\x18\x02 \x01(\x05R\x10createsSucceeded\x12+\n" +
+	"\x11updates_attempted\x18\x03 \x01(\x05R\x10updatesAttempted\x12+\n" +
+	"\x11updates_succeeded\x18\x04 \x01(\x05R\x10updatesSucceeded\x12+\n" +
+	"\x11deletes_attempted\x18\x05 \x01(\x05R\x10deletesAttempted\x12+\n" +
+	"\x11deletes_succeeded\x18\x06 \x01(\x05R\x10deletesSucceeded\x12\x1b\n" +
+	"\tedit_time\x18\a \x01(\x03R\beditTime*'\n" +
 	"\tNullValue\x12\x1a\n" +
 	"\x16NULL_VALUE_UNSPECIFIED\x10\x00*\xd5\x02\n" +
 	"\tFieldType\x12\x1a\n" +
@@ -2123,10 +2585,22 @@ const file_geospatial_v1_feature_service_proto_rawDesc = "" +
 	"\x12STATISTIC_TYPE_MAX\x10\x04\x12\x16\n" +
 	"\x12STATISTIC_TYPE_AVG\x10\x05\x12\x19\n" +
 	"\x15STATISTIC_TYPE_STDDEV\x10\x06\x12\x16\n" +
-	"\x12STATISTIC_TYPE_VAR\x10\a2\xc6\x01\n" +
+	"\x12STATISTIC_TYPE_VAR\x10\a*\xc9\x02\n" +
+	"\tErrorCode\x12\x1a\n" +
+	"\x16ERROR_CODE_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x1bERROR_CODE_INVALID_GEOMETRY\x10\x01\x12%\n" +
+	"!ERROR_CODE_MISSING_REQUIRED_FIELD\x10\x02\x12#\n" +
+	"\x1fERROR_CODE_CONSTRAINT_VIOLATION\x10\x03\x12 \n" +
+	"\x1cERROR_CODE_FEATURE_NOT_FOUND\x10\x04\x12 \n" +
+	"\x1cERROR_CODE_PERMISSION_DENIED\x10\x05\x12'\n" +
+	"#ERROR_CODE_CONCURRENT_EDIT_CONFLICT\x10\x06\x12\x1e\n" +
+	"\x1aERROR_CODE_SCHEMA_MISMATCH\x10\a\x12&\n" +
+	"\"ERROR_CODE_SPATIAL_REFERENCE_ERROR\x10\b2\x99\x02\n" +
 	"\x0eFeatureService\x12Z\n" +
 	"\rQueryFeatures\x12#.geospatial.v1.QueryFeaturesRequest\x1a$.geospatial.v1.QueryFeaturesResponse\x12X\n" +
-	"\x13QueryFeaturesStream\x12#.geospatial.v1.QueryFeaturesRequest\x1a\x1a.geospatial.v1.FeaturePage0\x01B\xda\x01\n" +
+	"\x13QueryFeaturesStream\x12#.geospatial.v1.QueryFeaturesRequest\x1a\x1a.geospatial.v1.FeaturePage0\x01\x12Q\n" +
+	"\n" +
+	"ApplyEdits\x12 .geospatial.v1.ApplyEditsRequest\x1a!.geospatial.v1.ApplyEditsResponseB\xda\x01\n" +
 	"!org.geospatial.grpc.geospatial.v1B\x13FeatureServiceProtoP\x01ZEgithub.com/geospatial-grpc/standard/gen/go/geospatial/v1;geospatialv1\xd8\x01\x01\xf8\x01\x00\xa2\x02\x03GXX\xaa\x02\rGeospatial.V1\xca\x02\rGeospatial\\V1\xe2\x02\x19Geospatial\\V1\\GPBMetadata\xea\x02\x0eGeospatial::V1b\x06proto3"
 
 var (
@@ -2141,8 +2615,8 @@ func file_geospatial_v1_feature_service_proto_rawDescGZIP() []byte {
 	return file_geospatial_v1_feature_service_proto_rawDescData
 }
 
-var file_geospatial_v1_feature_service_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_geospatial_v1_feature_service_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_geospatial_v1_feature_service_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_geospatial_v1_feature_service_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_geospatial_v1_feature_service_proto_goTypes = []any{
 	(NullValue)(0),                // 0: geospatial.v1.NullValue
 	(FieldType)(0),                // 1: geospatial.v1.FieldType
@@ -2150,69 +2624,83 @@ var file_geospatial_v1_feature_service_proto_goTypes = []any{
 	(SpatialRelationship)(0),      // 3: geospatial.v1.SpatialRelationship
 	(DistanceUnit)(0),             // 4: geospatial.v1.DistanceUnit
 	(StatisticType)(0),            // 5: geospatial.v1.StatisticType
-	(*QueryFeaturesRequest)(nil),  // 6: geospatial.v1.QueryFeaturesRequest
-	(*QueryFeaturesResponse)(nil), // 7: geospatial.v1.QueryFeaturesResponse
-	(*FeaturePage)(nil),           // 8: geospatial.v1.FeaturePage
-	(*Feature)(nil),               // 9: geospatial.v1.Feature
-	(*AttributeValue)(nil),        // 10: geospatial.v1.AttributeValue
-	(*Geometry)(nil),              // 11: geospatial.v1.Geometry
-	(*PointGeometry)(nil),         // 12: geospatial.v1.PointGeometry
-	(*MultiPointGeometry)(nil),    // 13: geospatial.v1.MultiPointGeometry
-	(*Coordinate)(nil),            // 14: geospatial.v1.Coordinate
-	(*CoordinateSequence)(nil),    // 15: geospatial.v1.CoordinateSequence
-	(*PolylineGeometry)(nil),      // 16: geospatial.v1.PolylineGeometry
-	(*PolygonGeometry)(nil),       // 17: geospatial.v1.PolygonGeometry
-	(*MultiPolygonGeometry)(nil),  // 18: geospatial.v1.MultiPolygonGeometry
-	(*SpatialReference)(nil),      // 19: geospatial.v1.SpatialReference
-	(*FieldDefinition)(nil),       // 20: geospatial.v1.FieldDefinition
-	(*SpatialFilter)(nil),         // 21: geospatial.v1.SpatialFilter
-	(*StatisticDefinition)(nil),   // 22: geospatial.v1.StatisticDefinition
-	(*Extent)(nil),                // 23: geospatial.v1.Extent
-	nil,                           // 24: geospatial.v1.Feature.AttributesEntry
+	(ErrorCode)(0),                // 6: geospatial.v1.ErrorCode
+	(*QueryFeaturesRequest)(nil),  // 7: geospatial.v1.QueryFeaturesRequest
+	(*QueryFeaturesResponse)(nil), // 8: geospatial.v1.QueryFeaturesResponse
+	(*FeaturePage)(nil),           // 9: geospatial.v1.FeaturePage
+	(*Feature)(nil),               // 10: geospatial.v1.Feature
+	(*AttributeValue)(nil),        // 11: geospatial.v1.AttributeValue
+	(*Geometry)(nil),              // 12: geospatial.v1.Geometry
+	(*PointGeometry)(nil),         // 13: geospatial.v1.PointGeometry
+	(*MultiPointGeometry)(nil),    // 14: geospatial.v1.MultiPointGeometry
+	(*Coordinate)(nil),            // 15: geospatial.v1.Coordinate
+	(*CoordinateSequence)(nil),    // 16: geospatial.v1.CoordinateSequence
+	(*PolylineGeometry)(nil),      // 17: geospatial.v1.PolylineGeometry
+	(*PolygonGeometry)(nil),       // 18: geospatial.v1.PolygonGeometry
+	(*MultiPolygonGeometry)(nil),  // 19: geospatial.v1.MultiPolygonGeometry
+	(*SpatialReference)(nil),      // 20: geospatial.v1.SpatialReference
+	(*FieldDefinition)(nil),       // 21: geospatial.v1.FieldDefinition
+	(*SpatialFilter)(nil),         // 22: geospatial.v1.SpatialFilter
+	(*StatisticDefinition)(nil),   // 23: geospatial.v1.StatisticDefinition
+	(*Extent)(nil),                // 24: geospatial.v1.Extent
+	(*ApplyEditsRequest)(nil),     // 25: geospatial.v1.ApplyEditsRequest
+	(*ApplyEditsResponse)(nil),    // 26: geospatial.v1.ApplyEditsResponse
+	(*EditResult)(nil),            // 27: geospatial.v1.EditResult
+	(*EditSummary)(nil),           // 28: geospatial.v1.EditSummary
+	nil,                           // 29: geospatial.v1.Feature.AttributesEntry
 }
 var file_geospatial_v1_feature_service_proto_depIdxs = []int32{
-	19, // 0: geospatial.v1.QueryFeaturesRequest.out_sr:type_name -> geospatial.v1.SpatialReference
-	22, // 1: geospatial.v1.QueryFeaturesRequest.out_statistics:type_name -> geospatial.v1.StatisticDefinition
-	21, // 2: geospatial.v1.QueryFeaturesRequest.spatial_filter:type_name -> geospatial.v1.SpatialFilter
+	20, // 0: geospatial.v1.QueryFeaturesRequest.out_sr:type_name -> geospatial.v1.SpatialReference
+	23, // 1: geospatial.v1.QueryFeaturesRequest.out_statistics:type_name -> geospatial.v1.StatisticDefinition
+	22, // 2: geospatial.v1.QueryFeaturesRequest.spatial_filter:type_name -> geospatial.v1.SpatialFilter
 	2,  // 3: geospatial.v1.QueryFeaturesResponse.geometry_type:type_name -> geospatial.v1.GeometryType
-	19, // 4: geospatial.v1.QueryFeaturesResponse.spatial_reference:type_name -> geospatial.v1.SpatialReference
-	20, // 5: geospatial.v1.QueryFeaturesResponse.fields:type_name -> geospatial.v1.FieldDefinition
-	9,  // 6: geospatial.v1.QueryFeaturesResponse.features:type_name -> geospatial.v1.Feature
-	23, // 7: geospatial.v1.QueryFeaturesResponse.extent:type_name -> geospatial.v1.Extent
+	20, // 4: geospatial.v1.QueryFeaturesResponse.spatial_reference:type_name -> geospatial.v1.SpatialReference
+	21, // 5: geospatial.v1.QueryFeaturesResponse.fields:type_name -> geospatial.v1.FieldDefinition
+	10, // 6: geospatial.v1.QueryFeaturesResponse.features:type_name -> geospatial.v1.Feature
+	24, // 7: geospatial.v1.QueryFeaturesResponse.extent:type_name -> geospatial.v1.Extent
 	2,  // 8: geospatial.v1.FeaturePage.geometry_type:type_name -> geospatial.v1.GeometryType
-	19, // 9: geospatial.v1.FeaturePage.spatial_reference:type_name -> geospatial.v1.SpatialReference
-	20, // 10: geospatial.v1.FeaturePage.fields:type_name -> geospatial.v1.FieldDefinition
-	9,  // 11: geospatial.v1.FeaturePage.features:type_name -> geospatial.v1.Feature
-	24, // 12: geospatial.v1.Feature.attributes:type_name -> geospatial.v1.Feature.AttributesEntry
-	11, // 13: geospatial.v1.Feature.geometry:type_name -> geospatial.v1.Geometry
+	20, // 9: geospatial.v1.FeaturePage.spatial_reference:type_name -> geospatial.v1.SpatialReference
+	21, // 10: geospatial.v1.FeaturePage.fields:type_name -> geospatial.v1.FieldDefinition
+	10, // 11: geospatial.v1.FeaturePage.features:type_name -> geospatial.v1.Feature
+	29, // 12: geospatial.v1.Feature.attributes:type_name -> geospatial.v1.Feature.AttributesEntry
+	12, // 13: geospatial.v1.Feature.geometry:type_name -> geospatial.v1.Geometry
 	0,  // 14: geospatial.v1.AttributeValue.null_value:type_name -> geospatial.v1.NullValue
-	12, // 15: geospatial.v1.Geometry.point:type_name -> geospatial.v1.PointGeometry
-	13, // 16: geospatial.v1.Geometry.multi_point:type_name -> geospatial.v1.MultiPointGeometry
-	16, // 17: geospatial.v1.Geometry.polyline:type_name -> geospatial.v1.PolylineGeometry
-	17, // 18: geospatial.v1.Geometry.polygon:type_name -> geospatial.v1.PolygonGeometry
-	18, // 19: geospatial.v1.Geometry.multi_polygon:type_name -> geospatial.v1.MultiPolygonGeometry
-	12, // 20: geospatial.v1.MultiPointGeometry.points:type_name -> geospatial.v1.PointGeometry
-	14, // 21: geospatial.v1.CoordinateSequence.coords:type_name -> geospatial.v1.Coordinate
-	15, // 22: geospatial.v1.PolylineGeometry.paths:type_name -> geospatial.v1.CoordinateSequence
-	15, // 23: geospatial.v1.PolygonGeometry.rings:type_name -> geospatial.v1.CoordinateSequence
-	17, // 24: geospatial.v1.MultiPolygonGeometry.polygons:type_name -> geospatial.v1.PolygonGeometry
+	13, // 15: geospatial.v1.Geometry.point:type_name -> geospatial.v1.PointGeometry
+	14, // 16: geospatial.v1.Geometry.multi_point:type_name -> geospatial.v1.MultiPointGeometry
+	17, // 17: geospatial.v1.Geometry.polyline:type_name -> geospatial.v1.PolylineGeometry
+	18, // 18: geospatial.v1.Geometry.polygon:type_name -> geospatial.v1.PolygonGeometry
+	19, // 19: geospatial.v1.Geometry.multi_polygon:type_name -> geospatial.v1.MultiPolygonGeometry
+	13, // 20: geospatial.v1.MultiPointGeometry.points:type_name -> geospatial.v1.PointGeometry
+	15, // 21: geospatial.v1.CoordinateSequence.coords:type_name -> geospatial.v1.Coordinate
+	16, // 22: geospatial.v1.PolylineGeometry.paths:type_name -> geospatial.v1.CoordinateSequence
+	16, // 23: geospatial.v1.PolygonGeometry.rings:type_name -> geospatial.v1.CoordinateSequence
+	18, // 24: geospatial.v1.MultiPolygonGeometry.polygons:type_name -> geospatial.v1.PolygonGeometry
 	1,  // 25: geospatial.v1.FieldDefinition.field_type:type_name -> geospatial.v1.FieldType
-	11, // 26: geospatial.v1.SpatialFilter.geometry:type_name -> geospatial.v1.Geometry
+	12, // 26: geospatial.v1.SpatialFilter.geometry:type_name -> geospatial.v1.Geometry
 	3,  // 27: geospatial.v1.SpatialFilter.spatial_relationship:type_name -> geospatial.v1.SpatialRelationship
-	19, // 28: geospatial.v1.SpatialFilter.spatial_reference:type_name -> geospatial.v1.SpatialReference
+	20, // 28: geospatial.v1.SpatialFilter.spatial_reference:type_name -> geospatial.v1.SpatialReference
 	4,  // 29: geospatial.v1.SpatialFilter.distance_unit:type_name -> geospatial.v1.DistanceUnit
 	5,  // 30: geospatial.v1.StatisticDefinition.statistic_type:type_name -> geospatial.v1.StatisticType
-	19, // 31: geospatial.v1.Extent.spatial_reference:type_name -> geospatial.v1.SpatialReference
-	10, // 32: geospatial.v1.Feature.AttributesEntry.value:type_name -> geospatial.v1.AttributeValue
-	6,  // 33: geospatial.v1.FeatureService.QueryFeatures:input_type -> geospatial.v1.QueryFeaturesRequest
-	6,  // 34: geospatial.v1.FeatureService.QueryFeaturesStream:input_type -> geospatial.v1.QueryFeaturesRequest
-	7,  // 35: geospatial.v1.FeatureService.QueryFeatures:output_type -> geospatial.v1.QueryFeaturesResponse
-	8,  // 36: geospatial.v1.FeatureService.QueryFeaturesStream:output_type -> geospatial.v1.FeaturePage
-	35, // [35:37] is the sub-list for method output_type
-	33, // [33:35] is the sub-list for method input_type
-	33, // [33:33] is the sub-list for extension type_name
-	33, // [33:33] is the sub-list for extension extendee
-	0,  // [0:33] is the sub-list for field type_name
+	20, // 31: geospatial.v1.Extent.spatial_reference:type_name -> geospatial.v1.SpatialReference
+	10, // 32: geospatial.v1.ApplyEditsRequest.creates:type_name -> geospatial.v1.Feature
+	10, // 33: geospatial.v1.ApplyEditsRequest.updates:type_name -> geospatial.v1.Feature
+	27, // 34: geospatial.v1.ApplyEditsResponse.create_results:type_name -> geospatial.v1.EditResult
+	27, // 35: geospatial.v1.ApplyEditsResponse.update_results:type_name -> geospatial.v1.EditResult
+	27, // 36: geospatial.v1.ApplyEditsResponse.delete_results:type_name -> geospatial.v1.EditResult
+	28, // 37: geospatial.v1.ApplyEditsResponse.summary:type_name -> geospatial.v1.EditSummary
+	6,  // 38: geospatial.v1.EditResult.error_code:type_name -> geospatial.v1.ErrorCode
+	11, // 39: geospatial.v1.Feature.AttributesEntry.value:type_name -> geospatial.v1.AttributeValue
+	7,  // 40: geospatial.v1.FeatureService.QueryFeatures:input_type -> geospatial.v1.QueryFeaturesRequest
+	7,  // 41: geospatial.v1.FeatureService.QueryFeaturesStream:input_type -> geospatial.v1.QueryFeaturesRequest
+	25, // 42: geospatial.v1.FeatureService.ApplyEdits:input_type -> geospatial.v1.ApplyEditsRequest
+	8,  // 43: geospatial.v1.FeatureService.QueryFeatures:output_type -> geospatial.v1.QueryFeaturesResponse
+	9,  // 44: geospatial.v1.FeatureService.QueryFeaturesStream:output_type -> geospatial.v1.FeaturePage
+	26, // 45: geospatial.v1.FeatureService.ApplyEdits:output_type -> geospatial.v1.ApplyEditsResponse
+	43, // [43:46] is the sub-list for method output_type
+	40, // [40:43] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_geospatial_v1_feature_service_proto_init() }
@@ -2245,8 +2733,8 @@ func file_geospatial_v1_feature_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_geospatial_v1_feature_service_proto_rawDesc), len(file_geospatial_v1_feature_service_proto_rawDesc)),
-			NumEnums:      6,
-			NumMessages:   19,
+			NumEnums:      7,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

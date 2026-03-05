@@ -34,18 +34,21 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	FeatureService_QueryFeatures_FullMethodName       = "/geospatial.v1.FeatureService/QueryFeatures"
 	FeatureService_QueryFeaturesStream_FullMethodName = "/geospatial.v1.FeatureService/QueryFeaturesStream"
+	FeatureService_ApplyEdits_FullMethodName          = "/geospatial.v1.FeatureService/ApplyEdits"
 )
 
 // FeatureServiceClient is the client API for FeatureService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// FeatureService provides typed RPC access to geospatial feature queries.
+// FeatureService provides typed RPC access to geospatial feature queries and editing.
 type FeatureServiceClient interface {
 	// QueryFeatures executes a feature query and returns all results in a single response.
 	QueryFeatures(ctx context.Context, in *QueryFeaturesRequest, opts ...grpc.CallOption) (*QueryFeaturesResponse, error)
 	// QueryFeaturesStream executes a feature query and streams results as pages.
 	QueryFeaturesStream(ctx context.Context, in *QueryFeaturesRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FeaturePage], error)
+	// ApplyEdits applies create, update, and delete operations to features.
+	ApplyEdits(ctx context.Context, in *ApplyEditsRequest, opts ...grpc.CallOption) (*ApplyEditsResponse, error)
 }
 
 type featureServiceClient struct {
@@ -85,16 +88,28 @@ func (c *featureServiceClient) QueryFeaturesStream(ctx context.Context, in *Quer
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type FeatureService_QueryFeaturesStreamClient = grpc.ServerStreamingClient[FeaturePage]
 
+func (c *featureServiceClient) ApplyEdits(ctx context.Context, in *ApplyEditsRequest, opts ...grpc.CallOption) (*ApplyEditsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplyEditsResponse)
+	err := c.cc.Invoke(ctx, FeatureService_ApplyEdits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FeatureServiceServer is the server API for FeatureService service.
 // All implementations must embed UnimplementedFeatureServiceServer
 // for forward compatibility.
 //
-// FeatureService provides typed RPC access to geospatial feature queries.
+// FeatureService provides typed RPC access to geospatial feature queries and editing.
 type FeatureServiceServer interface {
 	// QueryFeatures executes a feature query and returns all results in a single response.
 	QueryFeatures(context.Context, *QueryFeaturesRequest) (*QueryFeaturesResponse, error)
 	// QueryFeaturesStream executes a feature query and streams results as pages.
 	QueryFeaturesStream(*QueryFeaturesRequest, grpc.ServerStreamingServer[FeaturePage]) error
+	// ApplyEdits applies create, update, and delete operations to features.
+	ApplyEdits(context.Context, *ApplyEditsRequest) (*ApplyEditsResponse, error)
 	mustEmbedUnimplementedFeatureServiceServer()
 }
 
@@ -110,6 +125,9 @@ func (UnimplementedFeatureServiceServer) QueryFeatures(context.Context, *QueryFe
 }
 func (UnimplementedFeatureServiceServer) QueryFeaturesStream(*QueryFeaturesRequest, grpc.ServerStreamingServer[FeaturePage]) error {
 	return status.Error(codes.Unimplemented, "method QueryFeaturesStream not implemented")
+}
+func (UnimplementedFeatureServiceServer) ApplyEdits(context.Context, *ApplyEditsRequest) (*ApplyEditsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyEdits not implemented")
 }
 func (UnimplementedFeatureServiceServer) mustEmbedUnimplementedFeatureServiceServer() {}
 func (UnimplementedFeatureServiceServer) testEmbeddedByValue()                        {}
@@ -161,6 +179,24 @@ func _FeatureService_QueryFeaturesStream_Handler(srv interface{}, stream grpc.Se
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type FeatureService_QueryFeaturesStreamServer = grpc.ServerStreamingServer[FeaturePage]
 
+func _FeatureService_ApplyEdits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyEditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeatureServiceServer).ApplyEdits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeatureService_ApplyEdits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeatureServiceServer).ApplyEdits(ctx, req.(*ApplyEditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FeatureService_ServiceDesc is the grpc.ServiceDesc for FeatureService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -171,6 +207,10 @@ var FeatureService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "QueryFeatures",
 			Handler:    _FeatureService_QueryFeatures_Handler,
+		},
+		{
+			MethodName: "ApplyEdits",
+			Handler:    _FeatureService_ApplyEdits_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

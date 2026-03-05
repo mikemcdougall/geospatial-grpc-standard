@@ -24,6 +24,7 @@ This project establishes the **gRPC for the masses** in geospatial software - a 
 ### Core Services
 
 - **[FeatureService](geospatial/v1/feature_service.proto)**: CRUD operations on spatial features
+- **[FormService](geospatial/v1/form_service.proto)**: Mobile data collection and form management
 - **MapService** *(planned)*: Tile generation and map rendering
 - **GeometryService** *(planned)*: Spatial operations and projections
 - **CollaborationService** *(planned)*: Real-time multi-user editing
@@ -31,9 +32,11 @@ This project establishes the **gRPC for the masses** in geospatial software - a 
 ### Key Features
 
 - **Binary Protocol Efficiency**: 60-80% payload reduction vs JSON/XML
+- **Mobile Data Collection**: Complete form-based field data collection (alternative to OpenRosa)
 - **12 Spatial Relationships**: Complete OGC Simple Features support
 - **Streaming Support**: Memory-efficient processing of large datasets
 - **Strong Typing**: Compile-time validation prevents runtime errors
+- **Real-time Collaboration**: Multi-user form editing with conflict resolution
 - **Multi-language Support**: Auto-generated clients for Go, Python, .NET, TypeScript
 
 ## Quick Start
@@ -166,6 +169,134 @@ var response = await client.QueryFeaturesAsync(request);
 Console.WriteLine($"Found {response.Features.Count} features");
 ```
 
+## Mobile Data Collection
+
+The **FormService** provides a modern, gRPC-native alternative to OpenRosa XML forms, optimized for mobile field data collection:
+
+### TypeScript/React Native *(coming soon)*
+
+```typescript
+import { FormServiceClient } from '@geospatial/grpc-standard';
+
+const formClient = new FormServiceClient('your-server.com:443');
+
+// Get form definition for mobile rendering
+const formResponse = await formClient.getFormDefinition({
+  formId: 'asset-inspection',
+  serviceId: 'utility-assets',
+  layerId: 1,
+  mobileCapabilities: {
+    hasCamera: true,
+    hasGps: true,
+    platform: 'ios',
+    networkType: 'CELLULAR'
+  }
+});
+
+// Submit completed form as feature
+const submission = await formClient.submitFormData({
+  formId: 'asset-inspection',
+  instance: {
+    fieldValues: {
+      'asset_id': { stringValue: 'POLE-12345' },
+      'condition': { stringValue: 'Good' },
+      'photo': { stringValue: 'captured-photo.jpg' },
+      'location': { stringValue: 'POINT(-122.4194 37.7749)' }
+    }
+  },
+  attachments: [photoAttachment],
+  metadata: {
+    deviceId: 'mobile-device-123',
+    platform: 'ios',
+    latitude: 37.7749,
+    longitude: -122.4194
+  }
+});
+
+console.log(`Created feature ${submission.createdFeatureId}`);
+```
+
+### Python Mobile SDK *(coming soon)*
+
+```python
+from geospatial.v1 import form_service_pb2_grpc as form_grpc
+from geospatial.v1 import form_service_pb2 as form_pb2
+
+# Get form definition
+form_client = form_grpc.FormServiceStub(channel)
+
+form_request = form_pb2.GetFormDefinitionRequest(
+    form_id='field-survey',
+    service_id='environmental-data',
+    layer_id=2,
+    mobile_capabilities=form_pb2.MobileCapabilities(
+        has_camera=True,
+        has_gps=True,
+        platform='android',
+        network_type=form_pb2.NETWORK_TYPE_WIFI
+    )
+)
+
+form_response = form_client.GetFormDefinition(form_request)
+
+# Submit form data
+submission = form_pb2.SubmitFormDataRequest(
+    form_id='field-survey',
+    instance=form_pb2.FormInstance(
+        field_values={
+            'species': form_pb2.AttributeValue(string_value='Douglas Fir'),
+            'height_meters': form_pb2.AttributeValue(double_value=25.5),
+            'health_rating': form_pb2.AttributeValue(int32_value=4)
+        }
+    )
+)
+
+result = form_client.SubmitFormData(submission)
+```
+
+### .NET MAUI
+
+```csharp
+using Geospatial.V1;
+
+var formClient = new FormService.FormServiceClient(channel);
+
+// Get form optimized for mobile device
+var formRequest = new GetFormDefinitionRequest
+{
+    FormId = "infrastructure-inspection",
+    ServiceId = "city-assets",
+    LayerId = 3,
+    MobileCapabilities = new MobileCapabilities
+    {
+        HasCamera = true,
+        HasGps = true,
+        Platform = "windows",
+        DeviceType = "tablet",
+        NetworkType = NetworkType.Wifi
+    }
+};
+
+var formResponse = await formClient.GetFormDefinitionAsync(formRequest);
+
+// Submit with photo attachment
+var submission = new SubmitFormDataRequest
+{
+    FormId = "infrastructure-inspection",
+    Instance = new FormInstance
+    {
+        FieldValues = {
+            { "asset_type", new AttributeValue { StringValue = "Bridge" } },
+            { "condition_score", new AttributeValue { Int32Value = 8 } },
+            { "inspection_date", new AttributeValue { DatetimeValue = DateTimeOffset.Now.ToUnixTimeMilliseconds() } }
+        }
+    },
+    Attachments = { photoAttachment }
+};
+
+var result = await formClient.SubmitFormDataAsync(submission);
+```
+
 ## Protocol Architecture
 
 ### Data Types
@@ -226,10 +357,13 @@ rpc CollaborateStream(stream Operation) returns (stream OperationResult);
 
 ### Current Release: v0.1.0 (Preview)
 
-✅ **Feature Service**: Core CRUD operations
+✅ **Feature Service**: Complete CRUD operations with ApplyEdits
+✅ **Form Service**: Mobile data collection (alternative to OpenRosa)
 ✅ **Spatial Filtering**: 12 relationship types
 ✅ **Streaming Support**: Large dataset handling
+✅ **Real-time Collaboration**: Multi-user form editing
 ✅ **Multi-language**: Go, Python, .NET generation
+✅ **Mobile Optimization**: Device-aware form rendering
 ✅ **Protocol Documentation**: Comprehensive specification
 ⏳ **Map Service**: Tile generation *(planned)*
 ⏳ **Geometry Service**: Spatial operations *(planned)*

@@ -6,7 +6,7 @@ from geospatial.v1 import feature_service_pb2 as geospatial_dot_v1_dot_feature__
 
 
 class FeatureServiceStub(object):
-    """FeatureService provides typed RPC access to geospatial feature queries.
+    """FeatureService provides typed RPC access to geospatial feature queries and editing.
     """
 
     def __init__(self, channel):
@@ -25,10 +25,15 @@ class FeatureServiceStub(object):
                 request_serializer=geospatial_dot_v1_dot_feature__service__pb2.QueryFeaturesRequest.SerializeToString,
                 response_deserializer=geospatial_dot_v1_dot_feature__service__pb2.FeaturePage.FromString,
                 _registered_method=True)
+        self.ApplyEdits = channel.unary_unary(
+                '/geospatial.v1.FeatureService/ApplyEdits',
+                request_serializer=geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsRequest.SerializeToString,
+                response_deserializer=geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsResponse.FromString,
+                _registered_method=True)
 
 
 class FeatureServiceServicer(object):
-    """FeatureService provides typed RPC access to geospatial feature queries.
+    """FeatureService provides typed RPC access to geospatial feature queries and editing.
     """
 
     def QueryFeatures(self, request, context):
@@ -40,6 +45,13 @@ class FeatureServiceServicer(object):
 
     def QueryFeaturesStream(self, request, context):
         """QueryFeaturesStream executes a feature query and streams results as pages.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ApplyEdits(self, request, context):
+        """ApplyEdits applies create, update, and delete operations to features.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -58,6 +70,11 @@ def add_FeatureServiceServicer_to_server(servicer, server):
                     request_deserializer=geospatial_dot_v1_dot_feature__service__pb2.QueryFeaturesRequest.FromString,
                     response_serializer=geospatial_dot_v1_dot_feature__service__pb2.FeaturePage.SerializeToString,
             ),
+            'ApplyEdits': grpc.unary_unary_rpc_method_handler(
+                    servicer.ApplyEdits,
+                    request_deserializer=geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsRequest.FromString,
+                    response_serializer=geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsResponse.SerializeToString,
+            ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
             'geospatial.v1.FeatureService', rpc_method_handlers)
@@ -67,7 +84,7 @@ def add_FeatureServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class FeatureService(object):
-    """FeatureService provides typed RPC access to geospatial feature queries.
+    """FeatureService provides typed RPC access to geospatial feature queries and editing.
     """
 
     @staticmethod
@@ -114,6 +131,33 @@ class FeatureService(object):
             '/geospatial.v1.FeatureService/QueryFeaturesStream',
             geospatial_dot_v1_dot_feature__service__pb2.QueryFeaturesRequest.SerializeToString,
             geospatial_dot_v1_dot_feature__service__pb2.FeaturePage.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ApplyEdits(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/geospatial.v1.FeatureService/ApplyEdits',
+            geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsRequest.SerializeToString,
+            geospatial_dot_v1_dot_feature__service__pb2.ApplyEditsResponse.FromString,
             options,
             channel_credentials,
             insecure,

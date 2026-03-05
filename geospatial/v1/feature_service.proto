@@ -24,13 +24,16 @@ option objc_class_prefix = "GSV";
 option php_namespace = "Geospatial\\V1";
 option ruby_package = "Geospatial::V1";
 
-// FeatureService provides typed RPC access to geospatial feature queries.
+// FeatureService provides typed RPC access to geospatial feature queries and editing.
 service FeatureService {
   // QueryFeatures executes a feature query and returns all results in a single response.
   rpc QueryFeatures(QueryFeaturesRequest) returns (QueryFeaturesResponse);
 
   // QueryFeaturesStream executes a feature query and streams results as pages.
   rpc QueryFeaturesStream(QueryFeaturesRequest) returns (stream FeaturePage);
+
+  // ApplyEdits applies create, update, and delete operations to features.
+  rpc ApplyEdits(ApplyEditsRequest) returns (ApplyEditsResponse);
 }
 
 // QueryFeaturesRequest specifies the full set of query parameters.
@@ -273,4 +276,69 @@ message Extent {
   double xmax = 3;
   double ymax = 4;
   SpatialReference spatial_reference = 5;
+}
+
+// ApplyEditsRequest specifies feature create/update/delete operations.
+message ApplyEditsRequest {
+  string service_id = 1;
+  int32 layer_id = 2;
+
+  // Feature operations
+  repeated Feature creates = 3; // Features to create
+  repeated Feature updates = 4; // Features to update (must include object_id)
+  repeated int64 deletes = 5; // Object IDs of features to delete
+
+  // Transaction options
+  bool use_global_ids = 6; // Use global IDs for referential integrity
+  bool rollback_on_failure = 7; // Roll back all changes if any operation fails
+
+  // Editor tracking
+  string editor_id = 8; // User ID for editor tracking
+  int64 edit_time = 9; // Edit timestamp (UTC milliseconds)
+}
+
+// ApplyEditsResponse contains the results of edit operations.
+message ApplyEditsResponse {
+  bool success = 1;
+
+  // Operation results
+  repeated EditResult create_results = 2;
+  repeated EditResult update_results = 3;
+  repeated EditResult delete_results = 4;
+
+  // Summary information
+  EditSummary summary = 5;
+}
+
+// EditResult contains the result of a single edit operation.
+message EditResult {
+  bool success = 1;
+  int64 object_id = 2; // Object ID of the affected feature
+  string global_id = 3; // Global ID if using global IDs
+  string error_message = 4; // Error message if operation failed
+  ErrorCode error_code = 5; // Structured error code
+}
+
+// EditSummary provides summary statistics for the edit operation.
+message EditSummary {
+  int32 creates_attempted = 1;
+  int32 creates_succeeded = 2;
+  int32 updates_attempted = 3;
+  int32 updates_succeeded = 4;
+  int32 deletes_attempted = 5;
+  int32 deletes_succeeded = 6;
+  int64 edit_time = 7; // Server-side edit timestamp
+}
+
+// ErrorCode enumerates structured error codes for edit operations.
+enum ErrorCode {
+  ERROR_CODE_UNSPECIFIED = 0;
+  ERROR_CODE_INVALID_GEOMETRY = 1;
+  ERROR_CODE_MISSING_REQUIRED_FIELD = 2;
+  ERROR_CODE_CONSTRAINT_VIOLATION = 3;
+  ERROR_CODE_FEATURE_NOT_FOUND = 4;
+  ERROR_CODE_PERMISSION_DENIED = 5;
+  ERROR_CODE_CONCURRENT_EDIT_CONFLICT = 6;
+  ERROR_CODE_SCHEMA_MISMATCH = 7;
+  ERROR_CODE_SPATIAL_REFERENCE_ERROR = 8;
 }
