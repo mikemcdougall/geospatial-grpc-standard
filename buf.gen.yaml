@@ -1,0 +1,33 @@
+version: v1
+managed:
+  enabled: true
+  go_package_prefix:
+    default: github.com/geospatial-grpc/standard/gen/go
+    except:
+      - buf.build/googleapis/googleapis
+  optimize_for: SPEED
+  cc_enable_arenas: false
+  java_multiple_files: true
+  java_package_prefix: org.geospatial.grpc
+  java_string_check_utf8: true
+
+plugins:
+  # Go
+  - plugin: buf.build/protocolbuffers/go
+    out: reference-implementations/go
+    opt: paths=source_relative
+
+  - plugin: buf.build/grpc/go
+    out: reference-implementations/go
+    opt: paths=source_relative
+
+  # Python
+  - plugin: buf.build/protocolbuffers/python
+    out: reference-implementations/python
+
+  - plugin: buf.build/grpc/python
+    out: reference-implementations/python
+
+  # .NET
+  - plugin: buf.build/grpc/csharp
+    out: reference-implementations/dotnet

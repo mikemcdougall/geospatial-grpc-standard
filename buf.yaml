@@ -1,0 +1,33 @@
+version: v1
+name: buf.build/geospatial/standard
+deps:
+  - buf.build/googleapis/googleapis
+  - buf.build/grpc-ecosystem/grpc-gateway
+
+lint:
+  use:
+    - STANDARD
+  except:
+    - COMMENT_FIELD
+    - COMMENT_ENUM_VALUE
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_REQUEST_STANDARD_NAME
+    - RPC_RESPONSE_STANDARD_NAME
+  enum_zero_value_suffix: _UNSPECIFIED
+  rpc_allow_same_request_response: true
+  rpc_allow_google_protobuf_empty_requests: true
+  rpc_allow_google_protobuf_empty_responses: true
+  service_suffix: Service
+
+breaking:
+  use:
+    - FILE
+    - PACKAGE
+    - WIRE_JSON
+  except:
+    - EXTENSION_NO_DELETE
+    - FIELD_SAME_DEFAULT
+
+build:
+  excludes:
+    - proto/third_party
